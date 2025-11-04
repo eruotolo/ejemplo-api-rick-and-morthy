@@ -1,0 +1,42 @@
+---
+interface NavbarItem {
+    name: string;
+    url: string;
+}
+
+const itemsMenu: NavbarItem[] = [
+    {
+        name: "Home",
+        url: "/",
+    },
+    {
+        name: "Characters",
+        url: "/",
+    },
+    {
+        name: "Episodes",
+        url: "/episodes",
+    },
+    {
+        name: "Location",
+        url: "/location",
+    },
+];
+---
+
+<nav>
+    <ul class="flex gap-8">
+        {
+            itemsMenu.map((item) => (
+                <li>
+                    <a
+                        href={item.url}
+                        class="font-open text-blanco font-medium text-[18px] hover:text-verde-neon hover:underline hover:decoration-morado hover:underline-offset-8"
+                    >
+                        {item.name}
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+</nav>

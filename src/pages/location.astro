@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CardLocation from "../components/CardLocation.astro";
+import { fetchFromAPI } from "../lib/conection.ts";
+
+interface LocationItems {
+    name: string;
+    type: string;
+    dimension: string;
+    residents: string[];
+}
+
+const locations: LocationItems[] = (await fetchFromAPI("location")) || [];
+---
+
+<Layout>
+    <section class="container mx-auto py-[90px]">
+        <div class="flex">
+            <h1 class="font-roboto uppercase text-blanco font-bold text-[40px]">
+                Explora las Ubicaciones de Ricky and Morty
+            </h1>
+        </div>
+        <div class="grid grid-cols-4 my-[50px] gap-6">
+            {
+                locations.map((item) => (
+                    <CardLocation
+                        name={item.name}
+                        type={item.type}
+                        dimension={item.dimension}
+                        residents={item.residents}
+                    />
+                ))
+            }
+        </div>
+    </section>
+</Layout>

@@ -1,11 +1,44 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import CardCharacter from "../components/CardCharacter.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+interface CardItems {
+    id: number;
+    image: string;
+    name: string;
+    status: string;
+    species: string;
+    gender: string;
+    origin: {
+        name: string;
+    };
+}
+
+import { fetchFromAPI } from "../lib/conection.ts";
+const characters: CardItems[] = (await fetchFromAPI("character")) || [];
 ---
 
 <Layout>
-	<Welcome />
+    <section class="container mx-auto py-[90px]">
+        <div class="flex">
+            <h1 class="font-roboto uppercase text-blanco font-bold text-[40px]">
+                Explora los characters of Ricky and Morty
+            </h1>
+        </div>
+        <div class="grid grid-cols-4 my-[50px] gap-6">
+            {
+                characters.map((item) => (
+                    <CardCharacter
+                        id={item.id}
+                        image={item.image}
+                        name={item.name}
+                        status={item.status}
+                        species={item.species}
+                        gender={item.gender}
+                        origin={item.origin.name}
+                    />
+                ))
+            }
+        </div>
+    </section>
 </Layout>

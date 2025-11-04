@@ -1,0 +1,72 @@
+---
+import { Image } from "astro:assets";
+
+const { id, image, name, status, species, gender, origin } = Astro.props;
+---
+
+<div
+    class="font-roboto border border-border-card rounded-[15px] p-6 max-w-[300px] shadow-rm-light transition-all duration-300 ease-in-out hover:scale-[1.03] hover:shadow-rm-hover"
+>
+    <Image
+        src={image}
+        alt={name}
+        width={300}
+        height={300}
+        class="rounded-full w-[150px] h-[150px] border-[3px] border-verde-neon object-cover block mx-auto mb-5"
+    />
+    <h2 class="text-2xl font-bold text-blanco text-center mb-2.5">
+        {name}
+    </h2>
+
+    <p
+        class="text-base font-medium
+        text-gris-claro
+        flex items-center justify-center mb-4 capitalize"
+    >
+        {
+            status.toLowerCase() === "alive" && (
+                <span class="w-2.5 h-2.5 rounded-full inline-block mr-2 bg-verde-neon" />
+            )
+        }
+        {
+            status.toLowerCase() === "dead" && (
+                <span class="w-2.5 h-2.5 rounded-full inline-block mr-2 bg-rojo" />
+            )
+        }
+        {
+            status.toLowerCase() !== "alive" && status.toLowerCase() !== "dead" && (
+                <span class="w-2.5 h-2.5 rounded-full inline-block mr-2 bg-gris-claro" />
+            )
+        }
+
+        {status}
+    </p>
+
+    <div class="text-left mb-5">
+        <p class="text-sm text-gris-claro mb-1 leading-snug">
+            <strong class="text-blanco font-semibold mr-1.5">Especie:</strong>
+            {species}
+        </p>
+        <p class="text-sm text-gris-claro mb-1 leading-snug">
+            <strong class="text-blanco font-semibold mr-1.5">Género:</strong>
+            {gender}
+        </p>
+        <p class="text-sm text-gris-claro mb-1 leading-snug">
+            <strong class="text-[blanco font-semibold mr-1.5">Origen:</strong>
+            {origin}
+        </p>
+    </div>
+
+    <a
+        href={`/character/${id}`}
+        class="block w-fit mx-auto
+        bg-verde-neon text-azul-oscuro
+        py-2.5 px-6
+        rounded-full
+        text-sm font-bold no-underline
+        transition-colors duration-300
+        hover:bg-morado hover:text-blanco"
+    >
+        Ver Detalles
+    </a>
+</div>

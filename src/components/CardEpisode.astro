@@ -1,0 +1,41 @@
+---
+const { name, air_date, episode, characters = [] } = Astro.props;
+---
+
+<div
+    class="font-roboto border border-border-card rounded-[15px] p-6 max-w-[300px] shadow-rm-light transition-all duration-300 ease-in-out hover:scale-[1.03] hover:shadow-rm-hover flex flex-col h-full"
+>
+    <div
+        class="rounded-full w-[150px] h-[150px] border-[3px] border-verde-neon object-cover block mx-auto mb-5 flex items-center justify-center text-center p-4"
+    >
+        <span class="text-verde-neon text-3xl font-bold">{episode}</span>
+    </div>
+
+    <h2 class="text-2xl font-bold text-blanco text-center mb-4">
+        {name}
+    </h2>
+
+    <div class="text-left mb-5 flex-grow">
+        <p class="text-sm text-gris-claro mb-1 leading-snug">
+            <strong class="text-blanco font-semibold mr-1.5">Fecha de Emisión:</strong>
+            {air_date}
+        </p>
+        <p class="text-sm text-gris-claro mb-1 leading-snug">
+            <strong class="text-blanco font-semibold mr-1.5">Personajes:</strong>
+            {characters.length}
+        </p>
+    </div>
+
+    <a
+        href="#"
+        class="block w-fit mx-auto
+        bg-verde-neon text-azul-oscuro
+        py-2.5 px-6
+        rounded-full
+        text-sm font-bold no-underline
+        transition-colors duration-300
+        hover:bg-morado hover:text-blanco"
+    >
+        Ver Detalles
+    </a>
+</div>

@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CardEpisode from "../components/CardEpisode.astro";
+import { fetchFromAPI } from "../lib/conection.ts";
+
+interface EpisodeItems {
+    name: string;
+    air_date: string;
+    episode: string;
+    characters: string[];
+}
+
+const episodes: EpisodeItems[] = (await fetchFromAPI("episode")) || [];
+---
+
+<Layout>
+    <section class="container mx-auto py-[90px]">
+        <div class="flex">
+            <h1 class="font-roboto uppercase text-blanco font-bold text-[40px]">
+                Explora los Episodios de Ricky and Morty
+            </h1>
+        </div>
+        <div class="grid grid-cols-4 my-[50px] gap-6">
+            {
+                episodes.map((item) => (
+                    <CardEpisode
+                        name={item.name}
+                        air_date={item.air_date}
+                        episode={item.episode}
+                        characters={item.characters}
+                    />
+                ))
+            }
+        </div>
+    </section>
+</Layout>

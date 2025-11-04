@@ -1,0 +1,65 @@
+---
+import Logo from "./Logo.astro";
+import { Twitter, Facebook, Instagram } from "@lucide/astro";
+
+interface ItemMenuInterface {
+    name: string;
+}
+interface SocialIconInterface {
+    icon: any;
+    url: string;
+    label: string;
+}
+
+const ItemsMenuFooter: ItemMenuInterface[] = [
+    {
+        name: "Privacy Policy",
+    },
+    {
+        name: "Terms of Use",
+    },
+    {
+        name: "Data provided by Rick and Morty API",
+    },
+];
+
+const socialIcons: SocialIconInterface[] = [
+    { icon: Twitter, url: "#", label: "Twitter" },
+    { icon: Facebook, url: "#", label: "Facebook" },
+    { icon: Instagram, url: "#", label: "Instagram" },
+];
+---
+
+<footer class="bg-[#002D3C]">
+    <div class="container mx-auto">
+        <div class="flex justify-between items-center">
+            <Logo estilo="h-[90px] w-auto" />
+            <div class="flex gap-8 items-center justify-center">
+                <ul class="flex gap-8">
+                    {
+                        ItemsMenuFooter.map((item) => (
+                            <li class="text-blanco font-open text-[15px] leading-[15px] hover:text-verde-neon cursor-pointer">
+                                {item.name}
+                            </li>
+                        ))
+                    }
+                </ul>
+                <ul class="flex gap-4 justify-end">
+                    {
+                        socialIcons.map(({ icon: Icon, url, label }) => (
+                            <li>
+                                <a
+                                    href={url}
+                                    aria-label={label}
+                                    class="text-blanco hover:text-verde-neon transition-colors"
+                                >
+                                    <Icon size={24} />
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>

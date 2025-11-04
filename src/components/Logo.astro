@@ -1,0 +1,8 @@
+---
+import { Image } from "astro:assets";
+import logoWeb from "../assets/image/logo.png";
+
+const { estilo } = Astro.props;
+---
+
+<Image src={logoWeb} alt="Texto" width={500} height={281} class={`${estilo}`} />
